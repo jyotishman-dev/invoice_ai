@@ -1,12 +1,15 @@
 import { Router } from "express"
-import { getOrderList } from "../controllers/Order.Controller";
+import { OrdersController } from "../controllers/Order.Controller";
 
 const router = Router();
 
 
+const ordersController = new OrdersController();
 
-router.get('/order', getOrderList)
 
+router.post('/', ordersController.createOrder.bind(ordersController))
+router.get("/", ordersController.getAllOrders.bind(ordersController));
+router.get("/:id", ordersController.getOrderById.bind(ordersController));
 
 
 export default router
